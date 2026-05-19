@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<head>
+    <title>Inventory Management Visualization</title>
+    <style>
+        body {
+            text-align: center;
+            margin: 50px;
+        }
+        canvas {
+        margin: 20px auto;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Inventory Management System</h1>
+    <canvas id="pieChart" width="400" height="400"></canvas>
+    <canvas id="barChart" width="400" height="400"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    </body>
+</html>
+
+
+
+const inventoryData = {
+  labels: ['Electronics', 'Clothing', 'Home Appliances', 'Books', 'Toys'],
+  datasets: [{
+    label: 'Items in Stock',
+    data: [200, 150, 100, 80, 50],
+    backgroundColor: [
+      '#FF6384',
+      '#36A2EB',
+      '#FFCE56',
+      '#4BC0C0',
+      '#9966FF'
+    ],
+    borderColor: '#fff',
+    borderWidth: 1
+  }]
+};
+
+// Reusable chart creator
+const createChart = (id, type, title) => {
+  return new Chart(document.getElementById(id), {
+    type,
+    data: inventoryData,
+    options: {
+      plugins: {
+        title: { display: true, text: title },
+        legend: { position: type === 'pie' ? 'top' : 'top' }
+      },
+    }
+  });
+};
+
+// Create charts
+createChart('pieChart', 'pie', 'Inventory Distribution');
+
+createChart('barChart', 'bar', 'Items in Stock by Category', {
+  plugins: { legend: { display: false } },
+  scales: { y: { beginAtZero: true } }
+});
